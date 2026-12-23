@@ -1,10 +1,11 @@
 import json
 
 def analyze_incidents(incidents):
-    open_count, high_priority, high_priority_open,closed_count=0,0,0,0
+    open_count, high_priority, high_priority_open,closed_count,invalid_records=0,0,0,0,0
     open_ids=[]
     for incident in incidents:
         if not isinstance(incident, dict):
+            invalid_records+=1
             continue
 
         if incident.get('status')=="Open":
@@ -27,7 +28,8 @@ def analyze_incidents(incidents):
         "high_priority": high_priority,
         "open_high_priority": high_priority_open,
         "open_incident_ids": open_ids,
-        "closed": closed_count
+        "closed": closed_count,
+        "invalid_records": invalid_records
     }
     return result
 
